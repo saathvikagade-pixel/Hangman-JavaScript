@@ -6,6 +6,76 @@
     box-sizing: border-box;
     font-family: "Open Sans", sans-serif;
 }
+.start-screen {
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.6); z-index:1000;
+}
+.start-screen .content{ 
+  background:#fff; max-width:420px; width:min(420px, 90%);
+  border-radius:10px; padding:24px 20px; text-align:center;
+}
+/* layout the options like buttons */
+.diff-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 12px 0 16px;
+}
+
+/* hide the native radio, keep it accessible */
+.diff-form .pill {
+  position: relative;
+  display: inline-block;
+}
+.diff-form .pill input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none; /* label handles clicks */
+}
+
+/* the "button" */
+.diff-form .pill span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  min-width: 140px;               /* optional: consistent width */
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .05s ease, background .2s ease, border-color .2s ease;
+}
+
+/* hover/active */
+.diff-form .pill:hover span { background: #eef2f7; }
+.diff-form .pill:active span { transform: translateY(1px); }
+
+/* selected state */
+.diff-form .pill input[type="radio"]:checked + span {
+  background: #7169e0;            /* your purple */
+  color: #fff;
+  border-color: #7169e0;
+  box-shadow: 0 6px 18px rgba(113,105,224,.25);
+}
+
+/* keyboard focus (accessibility) */
+.diff-form .pill input[type="radio"]:focus-visible + span {
+  outline: 2px solid #1e293b;
+  outline-offset: 2px;
+}
+
+.diff-form { 
+    display:grid; gap:10px; margin:12px 0 16px; text-align:left; 
+}
+.start-screen.hidden { 
+    display:none; 
+}
 
 body {
     display: flex;
@@ -19,7 +89,22 @@ body {
     justify-content: center;
     min-height: 100vh;
     background: #7cdc99;
+}\.start-screen{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.6); z-index:1000;
 }
+.start-screen .content{
+  background:#fff; max-width:420px; width:min(420px, 90%);
+  border-radius:10px; padding:24px 20px; text-align:center;
+}
+.diff-form{ 
+    display:grid; gap:10px; margin:12px 0 16px; text-align:left; 
+}
+.start-screen.hidden{ 
+    display:none; 
+} /* hide after starting */
+
 .container {
     width: 850px;
     background: #fff;
@@ -91,6 +176,20 @@ body {
     background: rgb(113, 105, 224);
     border-radius: 4px;
     text-transform: uppercase;
+}
+#start-btn {
+  padding: 10px 18px;
+  background: #7cdc99;
+  color: #fff;
+  border: 20px solid 000;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+}
+#start-btn:hover {
+  background: #66c488;
 }
 .keyboard button {
     padding: 7px;

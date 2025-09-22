@@ -9,6 +9,29 @@
         <script src="scripts/script.js" defer></script>
     </head>
     <body>
+        <div class="start-screen">
+        <div class="content">
+        <h2>Select Difficulty</h2>
+
+        <form id="difficulty-form" class="diff-form">
+            <label class="pill">
+                <input type="radio" name="difficulty" value="easy" checked>
+                <span>Easy — 6 guesses, show hint</span>
+            </label>
+
+            <label class="pill">
+                <input type="radio" name="difficulty" value="medium">
+                <span>Medium — 5 guesses, show hint</span>
+            </label>
+
+            <label class="pill">
+                <input type="radio" name="difficulty" value="hard">
+                <span>Hard — 4 guesses, hide hint</span>
+            </label>
+        </form>
+        <button id="start-btn">Start Game!</button>
+        </div>
+    </div>
         <div class="game-modal">
             <div class="content">
                 <img src="Images/sad_animation_GIF_by_Qubitz_Studio.gif" alt="Sad Gif">
@@ -32,9 +55,9 @@
                     Incorrect guesses:
                     <b>0 / 6</b>
                 </h4>
-                <div class="keyboard">
-
+                <div class="controls">
                 </div>
+                <div class="keyboard"></div>
             </div>
         </div>
     </body>
